@@ -40,8 +40,8 @@ function createCommand(name) {
       return this;
     },
     outputHelp() {
-      const path = this.name === "minicli" ? "" : `${this.name} `;
-      console.log(`\nUsage: minicli ${path}<command> [options]\n`);
+      const path = this.name === "mini-cli" ? "" : `${this.name} `;
+      console.log(`\nUsage: mini-cli ${path}<command> [options]\n`);
       if (this._sub.size) {
         console.log("Commands:");
         for (const c of this._sub.values()) console.log(`  ${c.name.padEnd(12)} ${c._description ?? ""}`);
@@ -76,7 +76,7 @@ async function runCli(argv = process.argv.slice(2)) {
   setConfig({ jsonMode });
   const rest = argv.filter((a) => a !== "-j" && a !== "--json");
 
-  const program = createCommand("minicli");
+  const program = createCommand("mini-cli");
   registerWeatherCommands(program);
 
   // Walk the command tree consuming path segments until we hit the leaf.

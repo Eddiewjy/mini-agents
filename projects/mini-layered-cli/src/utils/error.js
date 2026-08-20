@@ -1,5 +1,5 @@
 "use strict";
-// Structured error layer — mirrors bytedcli src/utils/error/*.
+// Structured error layer.
 // Error codes are strings (not enums) so JSON output stays flexible:
 //   {DOMAIN}_INPUT_ERROR / {DOMAIN}_NOT_FOUND / {DOMAIN}_ERROR / HTTP_ERROR / SCHEMA_PARSE_ERROR
 

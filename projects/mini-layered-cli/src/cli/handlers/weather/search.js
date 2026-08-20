@@ -14,7 +14,7 @@ async function handleWeatherSearch(options) {
   if (!options.keyword || options.keyword.trim() === "") {
     const error = new AppError("Missing --keyword", {
       code: "WEATHER_INPUT_ERROR",
-      hint: "Provide a city keyword, e.g. minicli weather search --keyword beijing",
+      hint: "Provide a city keyword, e.g. mini-cli weather search --keyword beijing",
     });
     outputResult("error", null, error, contextWithTime(startMs));
     throw error;

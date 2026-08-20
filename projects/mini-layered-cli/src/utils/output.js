@@ -1,5 +1,5 @@
 "use strict";
-// Output layer — mirrors bytedcli src/utils/output.ts.
+// Output layer.
 // The dual-mode contract: text by default, single-line JSON envelope under -j.
 // Handlers ALWAYS call outputResult; renderers only run in text mode.
 

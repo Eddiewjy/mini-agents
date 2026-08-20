@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 "use strict";
-// bin/minicli.js — entry point. Mirrors bytedcli_main.ts top-level catch:
+// bin/mini-cli.js — entry point. Top-level catch:
 // text mode prints a readable error, JSON mode already emitted the envelope in
 // the handler; either way exit code is 1 on failure.
 

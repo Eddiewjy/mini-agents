@@ -14,7 +14,7 @@ prompt 拼装策略。这个仓库把每个项目蒸馏成一个 **300–800 行
 |---|---|---|---|---|
 | [`mini-deerflow`](./projects/mini-deerflow) | Python | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | LangGraph 式 ReAct 循环、typed-channel 状态 reducer、Sandbox 抽象、中间件洋葱模型、Subagent 上下文隔离 | `python3 -m mini_deerflow.demo` |
 | [`mini-hermes`](./projects/mini-hermes) | Python | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 工具注册表、三层缓存 prompt、SKILL.md/MEMORY.md 存储、**turn 后 fork 受限复盘的自进化学习闭环** | `python3 -m minihermes.cli --demo` |
-| [`mini-bytedcli`](./projects/mini-bytedcli) | Node/JS | 内部分层 CLI（220 域） | 严格分层的 CLI 架构：commands→handlers→api→utils、边界校验、统一输出契约、可注入 transport | `node bin/minicli.js weather search --keyword beijing` |
+| [`mini-layered-cli`](./projects/mini-layered-cli) | Node/JS | 大型多域命令行工具的分层架构 | 严格分层的 CLI 架构：commands→handlers→api→utils、边界校验、统一输出契约、可注入 transport | `node bin/mini-cli.js weather search --keyword beijing` |
 
 > 每个项目都能**完全离线**运行：用脚本化 / mock provider 替代真实 LLM 与网络，跑的是
 > 与真实项目**完全相同**的循环、注册表、状态与管线，只是把"模型判断"换成确定性规则。
@@ -31,7 +31,7 @@ cd projects/mini-deerflow && python3 -m mini_deerflow.demo
 cd projects/mini-hermes && python3 -m minihermes.cli --demo --profile /tmp/mh
 
 # 分层 CLI 微型版
-cd projects/mini-bytedcli && node bin/minicli.js weather search -j && npm test
+cd projects/mini-layered-cli && node bin/mini-cli.js weather search -j && npm test
 ```
 
 无需 API key、无需网络即可看到完整闭环。想接真实模型的项目会在各自 README 说明。

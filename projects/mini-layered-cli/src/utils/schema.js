@@ -1,5 +1,5 @@
 "use strict";
-// Schema validation — mirrors bytedcli's parseOrThrow over Zod. To keep the MVP
+// Schema validation — a parseOrThrow-style boundary check. To keep the MVP
 // dependency-free this is a tiny hand-rolled validator; the contract is identical:
 // validate the raw envelope at the boundary, throw a structured SCHEMA_PARSE_ERROR
 // on drift, and hand typed data to the rest of the app.

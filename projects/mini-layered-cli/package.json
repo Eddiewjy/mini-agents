@@ -1,0 +1,10 @@
+{
+  "name": "mini-layered-cli",
+  "version": "0.1.0",
+  "description": "Micro MVP replicating a large layered CLI architecture",
+  "bin": { "mini-cli": "bin/mini-cli.js" },
+  "scripts": {
+    "test": "node --test 'test/*.test.js'"
+  },
+  "license": "MIT"
+}

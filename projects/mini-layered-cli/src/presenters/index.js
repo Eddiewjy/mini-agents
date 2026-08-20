@@ -1,5 +1,5 @@
 "use strict";
-// Presenter layer — mirrors bytedcli src/presenters/*.
+// Presenter layer.
 // Pure text rendering, invoked by handlers only in text mode.
 
 function renderPagedTable(title, columns, rows, meta) {

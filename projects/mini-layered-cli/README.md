@@ -1,20 +1,20 @@
-# mini-bytedcli — a micro MVP of a layered CLI architecture
+# mini-layered-cli — a micro MVP of a layered CLI architecture
 
-A ~400-line, zero-dependency, runnable replica of the core patterns behind an
-internal 220-domain CLI (`bytedcli`). Built to make the architecture and the
-abstract data model tangible.
+A ~400-line, zero-dependency, runnable replica of the core patterns behind a
+large, multi-domain command-line tool. Built to make the architecture and the
+abstract data model tangible, using a toy `weather` domain as the example.
 
 ## Run it
 
 ```bash
-node bin/minicli.js                              # root help (exit 0)
-node bin/minicli.js weather                      # parent help (exit 0)
-node bin/minicli.js weather search               # WEATHER_INPUT_ERROR + hint (exit 1)
-node bin/minicli.js weather search -j            # same error, as a JSON envelope
-npm test                                         # offline tests, no auth / no network
+node bin/mini-cli.js                              # root help (exit 0)
+node bin/mini-cli.js weather                      # parent help (exit 0)
+node bin/mini-cli.js weather search               # WEATHER_INPUT_ERROR + hint (exit 1)
+node bin/mini-cli.js weather search -j            # same error, as a JSON envelope
+npm test                                          # offline tests, no auth / no network
 ```
 
-## The layered model (what bytedcli is really about)
+## The layered model (what this architecture is really about)
 
 Data flows **down** through strict layers; nothing reaches backward.
 
@@ -32,7 +32,7 @@ argv
                          └─ presenters/  pure text rendering
 ```
 
-### Cross-layer invariants (copied from bytedcli's AGENTS.md)
+### Cross-layer invariants
 
 - **Commands never hold logic**; **handlers never do cross-API orchestration or HTTP**;
   **services** (not needed in this MVP) never depend back on cli/presenters.
@@ -49,21 +49,23 @@ argv
 - **Config precedence**: CLI > ENV > default.
 - **Injectable transport**: `setFetch()` lets tests run with no auth and no network.
 
-## MVP file → bytedcli source map
+## MVP layout
 
-| minicli | bytedcli |
+| file | role |
 | --- | --- |
-| `src/cli/index.js` | `src/cli/index.ts` (+ Commander shim ≈ `commander`) |
-| `src/api/index.js` `makeLazyNamespace` | `src/api/index.ts` + `src/utils/lazy_namespace.ts` |
-| `src/api/weather/{types,client,parsers,api,index}.js` | `src/api/<domain>/{types,client,parsers,api,index}.ts` |
-| `src/cli/handlers/weather/search.js` | `src/cli/handlers/<domain>/*.ts` |
-| `src/cli/commands/weather/index.js` | `src/cli/commands/<domain>/index.ts` |
-| `src/utils/{http,schema,output,error,config}.js` | `src/utils/{http,schema,output,error,config}` |
-| `src/presenters/index.js` | `src/presenters/*` (`renderPagedTable`) |
+| `src/cli/index.js` | root runner + a tiny Commander-style shim |
+| `src/api/index.js` (`makeLazyNamespace`) | lazy-loads each domain's module graph on demand |
+| `src/api/weather/{types,client,parsers,api,index}.js` | one self-contained domain: schema → client → request → parse |
+| `src/cli/handlers/weather/search.js` | validate input, call api, assemble output |
+| `src/cli/commands/weather/index.js` | option registration only |
+| `src/utils/{http,schema,output,error,config}.js` | shared infrastructure |
+| `src/presenters/index.js` | pure text rendering (`renderPagedTable`) |
 
 ## What was intentionally left out
 
-The real bytedcli adds, on top of this same skeleton: `src/services/<domain>`
-for cross-API orchestration, an `src/auth/*` layer (SSO/PAT/JWT, 401 auto-refresh),
-an MCP server reusing the command tree, real Zod schemas, proxy/retry/HTTP2
-transport, per-domain `AGENTS.md` conventions, and a `bytedcli-dev` build/validate CLI.
+A production CLI of this shape typically adds, on top of the same skeleton: a
+`services/<domain>` layer for cross-API orchestration, an `auth/*` layer
+(SSO/PAT/JWT, 401 auto-refresh), an MCP server reusing the command tree, real
+schema validation (e.g. Zod), proxy/retry/HTTP2 transport, per-domain
+convention docs, and a separate build/validate dev CLI. Those are engineering
+hardening — the load-bearing idea is the strict downward layering above.

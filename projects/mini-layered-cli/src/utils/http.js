@@ -1,5 +1,5 @@
 "use strict";
-// HTTP layer — mirrors bytedcli src/utils/http/*.
+// HTTP layer — the transport utility.
 // Single choke point for timeout, error shaping, and an injectable fetch (tests
 // swap `setFetch` instead of hitting the network). All API clients go through here.
 

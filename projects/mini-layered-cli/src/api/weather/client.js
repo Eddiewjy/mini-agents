@@ -22,7 +22,7 @@ function buildWeatherUrl(path, query, baseUrl) {
 
 function buildWeatherHeaders() {
   // Real domains would inject SSO cookie / JWT here.
-  return { "x-call-source": "minicli" };
+  return { "x-call-source": "mini-cli" };
 }
 
 module.exports = { resolveWeatherBaseUrl, buildWeatherUrl, buildWeatherHeaders };

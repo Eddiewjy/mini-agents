@@ -1,5 +1,5 @@
 "use strict";
-// Config resolution — mirrors bytedcli src/utils/config.ts.
+// Config resolution.
 // Precedence is the project-wide invariant: CLI overrides > ENV > defaults.
 
 const DEFAULTS = {
@@ -18,7 +18,7 @@ function getConfig() {
   return {
     httpTimeoutMs:
       overrides.httpTimeoutMs ??
-      (process.env.MINICLI_HTTP_TIMEOUT_MS ? Number(process.env.MINICLI_HTTP_TIMEOUT_MS) : undefined) ??
+      (process.env.MINI_CLI_HTTP_TIMEOUT_MS ? Number(process.env.MINI_CLI_HTTP_TIMEOUT_MS) : undefined) ??
       DEFAULTS.httpTimeoutMs,
     jsonMode: overrides.jsonMode ?? DEFAULTS.jsonMode,
   };
