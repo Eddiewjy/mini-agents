@@ -10,11 +10,14 @@ prompt 拼装策略。这个仓库把每个项目蒸馏成一个 **300–800 行
 
 ## 📦 已收录
 
-| 项目 | 语言 | 复刻自 | 核心看点 | 一键运行 |
-|---|---|---|---|---|
-| [`mini-deerflow`](./projects/mini-deerflow) | Python | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | LangGraph 式 ReAct 循环、typed-channel 状态 reducer、Sandbox 抽象、中间件洋葱模型、Subagent 上下文隔离 | `python3 -m mini_deerflow.demo` |
-| [`mini-hermes`](./projects/mini-hermes) | Python | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 工具注册表、三层缓存 prompt、SKILL.md/MEMORY.md 存储、**turn 后 fork 受限复盘的自进化学习闭环** | `python3 -m minihermes.cli --demo` |
-| [`mini-layered-cli`](./projects/mini-layered-cli) | Node/JS | 大型多域命令行工具的分层架构 | 严格分层的 CLI 架构：commands→handlers→api→utils、边界校验、统一输出契约、可注入 transport | `node bin/mini-cli.js weather search --keyword beijing` |
+| 项目 | 类别 | 语言 | 复刻自 | 核心看点 | 一键运行 |
+|---|---|---|---|---|---|
+| [`mini-deerflow`](./projects/mini-deerflow) | 运行时 / 编排 harness | Python | [bytedance/deer-flow](https://github.com/bytedance/deer-flow) | LangGraph 式 ReAct 循环、typed-channel 状态 reducer、Sandbox 抽象、中间件洋葱模型、Subagent 上下文隔离 | `python3 -m mini_deerflow.demo` |
+| [`mini-swarm`](./projects/mini-swarm) | 多 Agent 编排 | Python | [openai/swarm](https://github.com/openai/swarm) | **HANDOFF 协调原语**：工具函数 return 一个 Agent 即交接控制权、routine（指令+工具）、context_variables 线程化 | `python3 -m mini_swarm.demo` |
+| [`mini-hermes`](./projects/mini-hermes) | 自进化 / 学习闭环 | Python | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 工具注册表、三层缓存 prompt、SKILL.md/MEMORY.md 存储、**turn 后 fork 受限复盘的自进化学习闭环** | `python3 -m minihermes.cli --demo` |
+| [`mini-memgpt`](./projects/mini-memgpt) | 记忆 / Memory | Python | [letta-ai/letta](https://github.com/letta-ai/letta) (MemGPT) | **OS 式虚拟上下文管理**：固定窗口 vs 无界外部存储、工具化自编辑记忆、内存压力驱逐 + 递归摘要分页 | `python3 -m mini_memgpt.demo` |
+| [`mini-mcp`](./projects/mini-mcp) | 工具协议 / 互操作 | Python | [Model Context Protocol](https://modelcontextprotocol.io) | JSON-RPC 2.0 over stdio 线协议、initialize 能力协商、tools/resources/prompts 三原语、逐帧可见的端到端往返 | `python3 -m mini_mcp.demo` |
+| [`mini-layered-cli`](./projects/mini-layered-cli) | 工具层基础设施 | Node/JS | 大型多域命令行工具的分层架构 | 严格分层的 CLI 架构：commands→handlers→api→utils、边界校验、统一输出契约、可注入 transport | `node bin/mini-cli.js weather search --keyword beijing` |
 
 > 每个项目都能**完全离线**运行：用脚本化 / mock provider 替代真实 LLM 与网络，跑的是
 > 与真实项目**完全相同**的循环、注册表、状态与管线，只是把"模型判断"换成确定性规则。
@@ -32,6 +35,15 @@ cd projects/mini-hermes && python3 -m minihermes.cli --demo --profile /tmp/mh
 
 # 分层 CLI 微型版
 cd projects/mini-layered-cli && node bin/mini-cli.js weather search -j && npm test
+
+# Swarm 微型版：HANDOFF 交接（工具 return Agent）+ context_variables 累积
+cd projects/mini-swarm && python3 -m mini_swarm.demo
+
+# MemGPT 微型版：固定窗口 vs 外部存储、内存压力驱逐 + 递归摘要分页
+cd projects/mini-memgpt && python3 -m mini_memgpt.demo
+
+# MCP 微型版：stdio 上的 JSON-RPC 端到端往返（逐帧可见）
+cd projects/mini-mcp && python3 -m mini_mcp.demo
 ```
 
 无需 API key、无需网络即可看到完整闭环。想接真实模型的项目会在各自 README 说明。
