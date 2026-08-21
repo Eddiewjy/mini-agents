@@ -1,7 +1,17 @@
 # 贡献指南 — 新增一个 mini 项目
 
 欢迎把更多热门 Agent / AI 基础设施项目复刻成微型版本。目标是**学习价值**：
-让核心设计一眼看懂、动手可跑。
+让核心设计一眼看懂、动手可跑。参与请遵守 [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)。
+
+## 先认领，再动手
+
+为避免撞车，收录一个新 mini 前请先开 issue 认领：
+
+1. 用 [「收录一个新的 mini」issue 模板](https://github.com/Eddiewjy/mini-agents/issues/new/choose)
+   说明：复刻自哪个项目、属于哪个类别、**承重设计是哪一个**、离线 demo 怎么跑。
+2. 维护者确认方向后，issue 会被标为 `new-mini`，你就可以开工。
+3. 想找活干？看带 [`good first issue`](https://github.com/Eddiewjy/mini-agents/labels/good%20first%20issue)
+   标签的 issue。
 
 ## 什么样的复刻是"好"的
 
@@ -18,8 +28,17 @@
 2. **建目录**：`projects/mini-<name>/`，命名全小写连字符。
 3. **写最小复刻**：源码 + 一个能离线跑的 `demo`（或测试）。
 4. **按模板写 README**：见 [`TEMPLATE.md`](./TEMPLATE.md)。
-5. **自测**：确认 `demo` / `npm test` 等在干净环境（无 key、无网络）下通过。
+5. **自测**：在项目根跑 `bash run_all.sh`，确认 6 个项目在干净环境（无 key、无网络）下全部通过。
 6. **更新根 README** 的"已收录"表格，加上你的项目一行。
+7. **开 PR**：按 PR 模板勾选 checklist，关联对应的认领 issue（`Closes #xx`）。
+
+## PR checklist（提 PR 前自查）
+
+- [ ] README 遵循 `TEMPLATE.md` 结构（含 mini→源码映射表 + 刻意省略项）
+- [ ] 纯标准库 / 极少依赖，可完全离线运行
+- [ ] `bash run_all.sh` 本地全绿
+- [ ] 已在根 README「已收录」表格登记
+- [ ] commit 信息清晰，一个 PR 聚焦一件事
 
 ## 代码风格
 

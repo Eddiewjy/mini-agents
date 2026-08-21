@@ -1,5 +1,9 @@
 # mini-agents
 
+[![CI](https://github.com/Eddiewjy/mini-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/Eddiewjy/mini-agents/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
 > 把热门 Agent / AI 基础设施项目，逐一复刻成**可运行的微型版本**——只保留最"承重"的核心设计与理念，剔除工程加固与业务噪声，专门用于**学习、记录与分享**。
 
 大型 Agent 项目（DeerFlow、hermes-agent、各类 CLI Harness……）动辄十万行，真正的
@@ -7,6 +11,11 @@
 prompt 拼装策略。这个仓库把每个项目蒸馏成一个 **300–800 行、零/极少依赖、能离线跑起来**
 的 mini 版本，配一份「概念 → 源码映射 → 可运行 demo → 刻意省略项」的说明，让核心设计
 一眼看懂、动手可跑。
+
+**为什么做这个？** 读大项目源码最难的不是读不懂某一行，而是被工程噪声（鉴权、
+计费、并发、多后端适配）淹没，看不清"它到底靠哪个设计工作"。每个 mini 把那个承重
+设计单独拎出来、做成能亲手跑、能打断点的最小系统——先在 mini 里建立心智模型，再回
+大项目里对照源码，效率完全不同。
 
 ## 📦 已收录
 
@@ -47,6 +56,25 @@ cd projects/mini-mcp && python3 -m mini_mcp.demo
 ```
 
 无需 API key、无需网络即可看到完整闭环。想接真实模型的项目会在各自 README 说明。
+想一次性验证所有项目：在仓库根运行 `bash run_all.sh`（CI 也跑这个）。
+
+## 🗺️ Roadmap（计划收录）
+
+按类别持续扩充。想认领某一项或提议新项目，请开一个
+[「收录新 mini」issue](https://github.com/Eddiewjy/mini-agents/issues/new/choose)。
+
+- [x] 运行时 / 编排 harness — `mini-deerflow`
+- [x] 多 Agent 编排 — `mini-swarm`
+- [x] 自进化 / 学习闭环 — `mini-hermes`
+- [x] 记忆 / Memory — `mini-memgpt`
+- [x] 工具协议 / 互操作 — `mini-mcp`
+- [x] 工具层基础设施 — `mini-layered-cli`
+- [ ] RAG / 检索 — `mini-graphrag`（社区发现 + 分层摘要）
+- [ ] 代码 Agent — `mini-swe-agent`（ACI）或 `mini-aider`（repo map + edit format）
+- [ ] 声明式 prompt 编程 — `mini-dspy`（signature + compile）
+- [ ] 推理 / 规划策略 — `mini-tot`（思维树）/ `mini-reflexion`（反思重试）
+- [ ] GUI / 浏览器控制 — `mini-browser-use`（感知-动作循环）
+- [ ] 评测 / 可观测 — `mini-trace`（trace 树）/ `mini-eval`（LLM-as-judge）
 
 ## 🧭 仓库理念
 
@@ -70,10 +98,12 @@ cd projects/mini-mcp && python3 -m mini_mcp.demo
   5. **刻意省略项**（说明取舍）
 - 语言不限（Python / Node / …），运行说明写在各自 README。
 
-## 🤝 新增一个 mini 项目
+## 🤝 参与贡献
 
-见 [`CONTRIBUTING.md`](./CONTRIBUTING.md)。核心三步：从大项目里找出"承重抽象" →
-写一个能离线跑的最小复刻 → 按模板补齐映射表与省略项。
+见 [`CONTRIBUTING.md`](./CONTRIBUTING.md)。核心流程：先开 issue 认领 → 从大项目里
+找出"承重抽象" → 写一个能离线跑的最小复刻 → 按 [`TEMPLATE.md`](./TEMPLATE.md) 补齐
+映射表与省略项 → `bash run_all.sh` 全绿后开 PR。参与请遵守
+[`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)。
 
 ## 📄 License
 

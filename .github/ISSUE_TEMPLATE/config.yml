@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 讨论 / Questions & ideas
+    url: https://github.com/Eddiewjy/mini-agents/discussions
+    about: 有想法、想讨论收录哪个项目、或不确定是不是 bug，先来这里聊。

@@ -1,0 +1,38 @@
+name: 🐛 Bug report
+description: 某个 mini 跑不起来 / demo 报错 / 行为不符 (A mini fails to run or behaves wrong)
+title: "[bug] <project> — <short summary>"
+labels: ["bug"]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: 哪个项目 / Which project
+      placeholder: "e.g. mini-memgpt"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 贴出你运行的命令
+      placeholder: |
+        cd projects/mini-memgpt
+        python3 -m mini_memgpt.demo
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际输出 / Actual output
+      description: 粘贴报错信息或非预期输出
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境 / Environment
+      placeholder: "e.g. macOS 14, Python 3.12, Node 20"
+    validations:
+      required: true
