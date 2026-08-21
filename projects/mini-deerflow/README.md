@@ -9,6 +9,8 @@ provider machinery. Everything runs offline with a scripted stand-in for the LLM
 python3 -m mini_deerflow.demo
 ```
 
+> 📖 想从 0 学？读 [手把手教程 `TUTORIAL.md`](./TUTORIAL.md)（本 README 是参考手册）。
+
 ## The mental model (what DeerFlow actually is)
 
 DeerFlow's backend is a **LangGraph ReAct agent** with four orthogonal

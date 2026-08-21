@@ -8,6 +8,8 @@
 MCP 首先是**协议**而非框架，所以这份复刻把焦点钉在**线协议**本身：JSON-RPC 2.0
 消息 + stdio 传输 + `initialize` 能力协商 + 三个服务端原语。
 
+> 📖 想从 0 学？读 [手把手教程 `TUTORIAL.md`](./TUTORIAL.md)（本 README 是参考手册）。
+
 ## 运行
 
 ```bash

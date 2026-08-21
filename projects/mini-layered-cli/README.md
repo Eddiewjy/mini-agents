@@ -4,6 +4,8 @@ A ~400-line, zero-dependency, runnable replica of the core patterns behind a
 large, multi-domain command-line tool. Built to make the architecture and the
 abstract data model tangible, using a toy `weather` domain as the example.
 
+> 📖 想从 0 学？读 [手把手教程 `TUTORIAL.md`](./TUTORIAL.md)（本 README 是参考手册）。
+
 ## Run it
 
 ```bash

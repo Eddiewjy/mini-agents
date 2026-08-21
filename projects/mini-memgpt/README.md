@@ -6,6 +6,8 @@ as Operating Systems*）。用确定性的启发式 **mock LLM** 替代真实模
 与真实 Letta **完全相同**的「虚拟上下文管理 + 自编辑记忆 + 分页」循环，只把"模型判断"
 换成规则，因此无需 API key / 网络即可看到完整闭环。
 
+> 📖 想从 0 学？读 [手把手教程 `TUTORIAL.md`](./TUTORIAL.md)（本 README 是参考手册）。
+
 ## 运行
 
 ```bash

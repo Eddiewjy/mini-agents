@@ -8,6 +8,8 @@
 只保留 Swarm 唯一的承重设计：**HANDOFF（交接）作为多 agent 的协调原语**——
 一个 agent 的工具函数可以**返回另一个 agent**，从而把控制权交接过去。其余全砍。
 
+> 📖 想从 0 学？读 [手把手教程 `TUTORIAL.md`](./TUTORIAL.md)（本 README 是参考手册）。
+
 ## 运行
 
 ```bash

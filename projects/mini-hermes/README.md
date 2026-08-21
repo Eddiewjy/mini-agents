@@ -4,6 +4,8 @@
 最"承重"的抽象抽出来，可**完全离线**运行（内置 mock provider，无需 API key / 网络），
 也可切到真实的 OpenAI 兼容端点。架构详解见同目录的 [`ARCHITECTURE.md`](./ARCHITECTURE.md)。
 
+> 📖 想从 0 学？读 [手把手教程 `TUTORIAL.md`](./TUTORIAL.md)（本 README 是参考手册）。
+
 ## 复刻了什么
 
 | 文件 | 职责 | 对应 hermes |

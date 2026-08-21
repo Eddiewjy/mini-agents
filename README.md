@@ -17,6 +17,23 @@ prompt 拼装策略。这个仓库把每个项目蒸馏成一个 **300–800 行
 设计单独拎出来、做成能亲手跑、能打断点的最小系统——先在 mini 里建立心智模型，再回
 大项目里对照源码，效率完全不同。
 
+## 🎓 教程从这里开始
+
+**想从 0 系统学习？先读 [学习总纲 `docs/README.md`](./docs/README.md)** —— 它把 6 个
+项目排成一条由浅入深的学习路径，每篇配一份手把手 `TUTORIAL.md`（从一个问题出发 →
+跟着代码走 → 动手实验 → 自检）。
+
+| 顺序 | 教程 | 你会学到 | 难度 |
+|---|---|---|---|
+| 1 | [mini-swarm](./projects/mini-swarm/TUTORIAL.md) | agent 运行循环 + 多 agent **handoff** 交接 | ⭐ |
+| 2 | [mini-hermes](./projects/mini-hermes/TUTORIAL.md) | 工具注册/调用 + 三层 prompt + **自进化学习闭环** | ⭐⭐ |
+| 3 | [mini-memgpt](./projects/mini-memgpt/TUTORIAL.md) | 有限窗口下的"无限记忆"：**分页 / 驱逐 / 摘要** | ⭐⭐ |
+| 4 | [mini-deerflow](./projects/mini-deerflow/TUTORIAL.md) | 把循环/状态/中间件/子 agent 组装成**完整运行时** | ⭐⭐⭐ |
+| 5 | [mini-mcp](./projects/mini-mcp/TUTORIAL.md) | 工具/数据**跨进程标准暴露**：MCP 线协议 | ⭐⭐ |
+| 6 | [mini-layered-cli](./projects/mini-layered-cli/TUTORIAL.md) | 上百个能力的工具层怎么**分层**才不腐化 | ⭐⭐ |
+
+> 每个项目有两份文档：`README.md` 是参考手册（查阅用），`TUTORIAL.md` 是手把手教程（学习用）。
+
 ## 📦 已收录
 
 | 项目 | 类别 | 语言 | 复刻自 | 核心看点 | 一键运行 |
