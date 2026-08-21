@@ -4,7 +4,7 @@
   "description": "Micro MVP replicating a large layered CLI architecture",
   "bin": { "mini-cli": "bin/mini-cli.js" },
   "scripts": {
-    "test": "node --test 'test/*.test.js'"
+    "test": "node --test"
   },
   "license": "MIT"
 }
